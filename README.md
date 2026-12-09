@@ -4,7 +4,9 @@ BuyMeCoffee is a MERN prototype where developers showcase projects and investors
 
 ## What I worked on
 
-I built parts of the React frontend, including the login flow, login and logout state, project submission and editing, and the project, developer, and investor detail views. I also worked on image uploads and responsive layouts. I built this as part of a team project.
+As part of the team, I contributed to the overall app design, including how we structured the MongoDB schemas and decided what information to store for developers, investors, and projects. I tested the Express API endpoints to validate their behavior.
+
+On the React frontend, I worked on the login flow, login and logout state, project submission and editing, and the project, developer, and investor detail views. I also worked on image uploads and responsive layouts.
 
 ## Features
 
