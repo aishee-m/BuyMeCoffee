@@ -1,70 +1,52 @@
-# Getting Started with Create React App
+# BuyMeCoffee
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+BuyMeCoffee is a MERN prototype for helping developers showcase their projects and investors discover what people are building. Developers can publish and revise project listings, and investors can browse projects and learn about the people behind them.
 
-## Available Scripts
+## What I worked on
 
-In the project directory, you can run:
+I built parts of the React frontend, including the login flow, login and logout state, project submission and editing, and the project, developer, and investor detail views. I also worked on image uploads and responsive layouts. I built this as part of a team project.
 
-### `npm start`
+## What you can do
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Developer | Investor |
+| --- | --- |
+| Create and edit a project listing with an image | Browse the project gallery and open project details |
+| Browse the investor directory and view investor profiles | View developer profiles and their projects |
+| Edit your developer profile | Edit your investor profile |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## How it works
 
-### `npm test`
+```mermaid
+flowchart LR
+    UI["React · pages and forms"] --> API["Express · account and project routes"]
+    API --> DB["MongoDB · profiles and listings"]
+    API --> Images["Multer · image uploads"]
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The frontend uses React Router for navigation and Axios for API calls. The backend uses Node.js and Express, with Mongoose models for developers, investors, and projects.
 
-### `npm run build`
+## Run locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Install Node.js and npm, and start a local MongoDB instance. Create the ignored file `backend/config/secrets.js` with a connection string for your local database.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```js
+module.exports = {
+  mongo_connection: "mongodb://127.0.0.1:27017/buymecoffee",
+};
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The original deployment URLs are set in the source. For a local run, set `BackendURL` in `src/BackendURL.js` to `http://localhost:8080`. To preview uploaded images locally, set `baseImageUrl` in `backend/server.js` to `http://localhost:8080/images/`.
 
-### `npm run eject`
+From the repository root, run the API in one terminal and the React app in another.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```sh
+npm --prefix backend ci
+npm --prefix backend start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```sh
+npm ci
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Open the app at [localhost:3000](http://localhost:3000). Create a developer account to add a project, then use a separate investor account to browse it.
